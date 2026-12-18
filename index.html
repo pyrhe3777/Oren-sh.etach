@@ -121,7 +121,7 @@ let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const h=(self.claude&&self.claude.hot);if(h&&h.data&&h.data.st)st=h.data.st;
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const tick='<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke="#1b1d12" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-$('main').insertAdjacentHTML('beforeend',S.map((s,si)=>`<section style="--c:${s.c}"><div class="sh"><h2>${s.n}</h2><span id="s${si}"></span></div><ul>${s.items.map((it,ii)=>{const[t,n,o]=Array.isArray(it)?it:[it];const id=`i${si}-${ii}`;return`<li><label><input type="checkbox" id="${id}"${o?' data-opt':''}${st[id]?' checked':''}><span class="box">${tick}</span><span class="t">${esc(t)}${o?'<em>רשות</em>':''}${n?`<small>${esc(n)}</small>`:''}</span></label></li>`}).join('')}</ul></section>`).join(''));
+$('main').insertAdjacentHTML('beforeend',S.map((s,si)=>`<section style="--c:${s.c}"><div class="sh"><h2>${s.n}</h2><span id="s${si}"></span></div><ul>${s.items.map((it,ii)=>{const[t,n,o]=Array.isArray(it)?it:[it];const id=`i${si}-${ii}`;return`<li><label><input type="checkbox" id="${id}"${o?' data-opt="1"':''}${st[id]?' checked':''}><span class="box">${tick}</span><span class="t">${esc(t)}${o?'<em>רשות</em>':''}${n?`<small>${esc(n)}</small>`:''}</span></label></li>`}).join('')}</ul></section>`).join(''));
 const all=[...document.querySelectorAll('main input')],req=all.filter(x=>!x.dataset.opt);
 function upd(){
  const d=req.filter(x=>x.checked).length,p=Math.round(d/req.length*100);
