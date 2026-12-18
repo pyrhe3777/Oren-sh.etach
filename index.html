@@ -97,6 +97,7 @@ input:checked~.t{text-decoration:line-through;color:var(--mut)}
 li.on label{background:var(--card);border-color:var(--c)}
 .hiding li.on{display:none}
 .t small{display:block;color:var(--mut);font-size:13px}
+.t em{font-style:normal;font-size:12px;font-weight:700;margin-inline-start:8px;padding:1px 8px;border-radius:10px;background:var(--c);color:#1b1d12;vertical-align:2px}
 footer{text-align:center;padding:26px 16px 40px;font-family:"Secular One";font-size:24px;color:var(--olive)}
 :root[data-theme=dark] footer{color:#ffd23f}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) footer{color:#ffd23f}}
@@ -111,7 +112,7 @@ footer{text-align:center;padding:26px 16px 40px;font-family:"Secular One";font-s
 <script>
 {
 const S=[
- {n:'ציוד אישי',c:'#ffb347',items:['תרופות במידת הצורך','ציוד אישי','בגדים להחלפה','תחתונים להחלפה','גרביים להחלפה בכמות מספקת','ביגוד חם','ביגוד תרמי','חם צוואר','כובע גרב','כפפות חמות','מברשת ומשחת שיניים','ציוד היגיינה ודאודורנט','נייר טואלט','מגבונים לחים','פנס',['מטען נייד','בעלי תפקידים בלבד'],'בקבוק מים / שלוקר','קרם הגנה','פלסטרים','שקית לבגדים מלוכלכים','שקיות אשפה','שקיות חימום',['שימורים משופרים, תחליפי לחם וממרחים','למי שמעוניין'],['גיטרה','מי שרוצה'],['פק״ל מברגה','חייב לעבור אישור מפק״צ']]},
+ {n:'ציוד אישי',c:'#ffb347',items:[['תרופות במידת הצורך','',1],'ציוד אישי','בגדים להחלפה','תחתונים להחלפה','גרביים להחלפה בכמות מספקת','ביגוד חם','ביגוד תרמי','חם צוואר','כובע גרב','כפפות חמות','מברשת ומשחת שיניים','ציוד היגיינה ודאודורנט','נייר טואלט','מגבונים לחים','פנס',['מטען נייד','בעלי תפקידים בלבד',1],'בקבוק מים / שלוקר','קרם הגנה','פלסטרים','שקית לבגדים מלוכלכים','שקיות אשפה','שקיות חימום',['שימורים משופרים, תחליפי לחם וממרחים','למי שמעוניין',1],['גיטרה','מי שרוצה',1],['פק״ל מברגה','חייב לעבור אישור מפק״צ',1]]},
  {n:'ציוד אימונים ושטח',c:'#5fd4c8',items:[['ווסט','כולל חמש מחסניות ומחסנית תרגול'],'פלגי אוהל','חלפ״ס','שק״ש','מזרן שטח','קסדה','חרמונית','כובע מצחייה']},
  {n:'ציוד נוסף',c:'#f47fb0',items:['כלי כתיבה ומחברת קטנה','שעון יד']}
 ];
@@ -120,14 +121,14 @@ let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const h=(self.claude&&self.claude.hot);if(h&&h.data&&h.data.st)st=h.data.st;
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const tick='<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke="#1b1d12" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-$('main').insertAdjacentHTML('beforeend',S.map((s,si)=>`<section style="--c:${s.c}"><div class="sh"><h2>${s.n}</h2><span id="s${si}"></span></div><ul>${s.items.map((it,ii)=>{const[t,n]=Array.isArray(it)?it:[it];const id=`i${si}-${ii}`;return`<li><label><input type="checkbox" id="${id}"${st[id]?' checked':''}><span class="box">${tick}</span><span class="t">${esc(t)}${n?`<small>${esc(n)}</small>`:''}</span></label></li>`}).join('')}</ul></section>`).join(''));
-const all=[...document.querySelectorAll('main input')];
+$('main').insertAdjacentHTML('beforeend',S.map((s,si)=>`<section style="--c:${s.c}"><div class="sh"><h2>${s.n}</h2><span id="s${si}"></span></div><ul>${s.items.map((it,ii)=>{const[t,n,o]=Array.isArray(it)?it:[it];const id=`i${si}-${ii}`;return`<li><label><input type="checkbox" id="${id}"${o?' data-opt':''}${st[id]?' checked':''}><span class="box">${tick}</span><span class="t">${esc(t)}${o?'<em>רשות</em>':''}${n?`<small>${esc(n)}</small>`:''}</span></label></li>`}).join('')}</ul></section>`).join(''));
+const all=[...document.querySelectorAll('main input')],req=all.filter(x=>!x.dataset.opt);
 function upd(){
- const d=all.filter(x=>x.checked).length,p=Math.round(d/all.length*100);
- $('pct').textContent=p+'%';$('cnt').textContent=`${d} מתוך ${all.length}`;$('fill').style.width=p+'%';
- S.forEach((s,si)=>{const b=all.filter(x=>x.id.startsWith(`i${si}-`));$('s'+si).textContent=`${b.filter(x=>x.checked).length}/${b.length}`});
+ const d=req.filter(x=>x.checked).length,p=Math.round(d/req.length*100);
+ $('pct').textContent=p+'%';$('cnt').textContent=`${d} מתוך ${req.length} חובה`;$('fill').style.width=p+'%';
+ S.forEach((s,si)=>{const b=req.filter(x=>x.id.startsWith(`i${si}-`));$('s'+si).textContent=`${b.filter(x=>x.checked).length}/${b.length}`});
  all.forEach(x=>x.closest('li').classList.toggle('on',x.checked));
- $('done').classList.toggle('on',d===all.length);
+ $('done').classList.toggle('on',d===req.length);
 }
 function save(){st={};all.forEach(x=>{if(x.checked)st[x.id]=1});try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 $('main').addEventListener('change',()=>{save();upd()});
