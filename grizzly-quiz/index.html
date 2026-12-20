@@ -78,6 +78,10 @@ main{padding:22px 0 40px}
 .chip.ok{border-color:var(--ok)}.chip.ok .n{background:var(--ok)}
 .chip.bad{border-color:var(--bad)}.chip.bad .n{background:var(--bad)}
 .chip .fix{margin-inline-start:auto;font-size:13px;color:var(--mute)}
+.chip.dr{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:var(--card);transition:transform .15s}
+.chip .grip{margin-inline-start:auto;font-size:20px;color:var(--mute);line-height:1}
+.chip.drag{transition:none;z-index:3;position:relative;cursor:grabbing;border-color:var(--acc);box-shadow:0 10px 24px #0004}
+body.dragging{user-select:none;-webkit-user-select:none}
 .empty{color:var(--mute);font-size:14px;border:2px dashed var(--line);border-radius:12px;padding:12px;text-align:center}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .btn{min-height:44px;padding:9px 18px;border-radius:11px;border:0;background:var(--olive);color:#f1ead6;font-weight:700}
@@ -113,14 +117,14 @@ main{padding:22px 0 40px}
 /* ======= תוכן השאלון – לעריכה כאן ======= */
 const DATA = [
  {section:'טעינת נשק', items:[
-  {type:'order', id:'load', title:'סדר את שלבי הטעינה', hint:'לחצו על המשפטים לפי הסדר הנכון. לחיצה על שלב שבחרתם מחזירה אותו.',
+  {type:'order', id:'load', title:'סדר את שלבי הטעינה', hint:'גררו את הקוביות (אצבע או עכבר) לסדר הנכון, מלמעלה למטה, ואז לחצו "בדוק".',
    steps:['להתיישר על פי השמאל','נשק תלה צוואר','5 אצבעות על ידית האחיזה','ודא נצירה x2','נשק מקביל לקרקע','מחסנית בהטייה הכנס','נשק טען','למצב עמידה/שכיבה/כריעה עבור, קנה מול מטרה','מי שעל – רשאי להעביר לבודדות ולירות 5 כדורים']},
   {type:'mc', id:'m1', q:'כמה פעמים מוודאים נצירה במהלך הטעינה?', o:['פעם אחת','פעמיים (x2)','שלוש פעמים','רק אחרי הכנסת המחסנית'], a:1, ex:'בנוהל הטעינה: "ודא נצירה x2" – לפני שמכניסים מחסנית.'},
   {type:'mc', id:'m2', q:'מה מצב הנשק בזמן הכנסת המחסנית?', o:['קנה למעלה','נשק מקביל לקרקע, קנה לכיוון המטרות','נשק על הקרקע','קנה לכיוון הצוות'], a:1, ex:'לפני "מחסנית בהטייה הכנס" – "נשק מקביל לקרקע", הקנה תמיד לכיוון בטוח.'},
   {type:'mc', id:'m3', q:'מתי מותר להעביר לבודדות ולירות?', o:['מיד אחרי "נשק טען"','רק מי שעל המטרה, אחרי שעבר למצב הירי עם קנה מול מטרה','כשכל הקו מוכן, גם בלי מטרה','כשהחונך מסתובב'], a:1, ex:'השלב האחרון: "מי שעל – רשאי להעביר לבודדות ולירות 5 כדורים".'}
  ]},
  {section:'פריקת נשק', items:[
-  {type:'order', id:'unload', title:'סדר את שלבי הפריקה', hint:'לחצו על המשפטים לפי הסדר הנכון.',
+  {type:'order', id:'unload', title:'סדר את שלבי הפריקה', hint:'גררו את הקוביות לסדר הנכון, ואז לחצו "בדוק".',
    steps:['נשק תלה צוואר','נשק מקביל לקרקע, קנה לכיוון המטרות','ודא נצירה','הוצא מחסנית','דרוך 3 פעמים','נעל מנגנון אחורה ובדוק בית בליעה – ריק','שחרר מנגנון','לחיצת הדק לכיוון בטוח','נצור']},
   {type:'mc', id:'m4', q:'מה עושים מיד אחרי הוצאת המחסנית?', o:['שמים את הנשק בצד','דורכים כדי להוציא כדור שנשאר בבית הבליעה','לוחצים על ההדק','מכניסים מחסנית ריקה'], a:1, ex:'הוצאת המחסנית לא מוציאה כדור שכבר בבית הבליעה – לכן דורכים ובודקים.'},
   {type:'mc', id:'m5', q:'מי מאשר שהנשק ריק בסיום המטווח?', o:['כל לוחם לעצמו','בן הזוג לחוליה','בדיקת נשקים של המפקד/מנהל המטווח','אין צורך בבדיקה'], a:2, ex:'לא עוזבים את המטווח לפני בדיקת נשקים מסודרת של המפקד.'}
@@ -158,16 +162,15 @@ function mc(q){
  const a=S.ans[q.id];const done=a!==undefined;
  return `<div class="q" data-q="${q.id}"><h3>${esc(q.q)}</h3><p class="hint">בחרו תשובה אחת</p><div class="opts">${q.o.map((o,i)=>`<button class="opt ${done?(i===q.a?'ok':i===a?'bad':''):''}" data-mc="${q.id}" data-i="${i}" ${done?'disabled':''}><span class="l">${'אבגד'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>${done?`<p class="ex"><b class="${a===q.a?'ok':'bad'}">${a===q.a?'נכון!':'לא נכון.'}</b> ${esc(q.ex)}</p>`:''}</div>`;
 }
+const ordState=id=>S.ans[id]||{seq:S.pools[id].slice(),checked:false};
 function ord(q){
- const st=S.ans[q.id]||{seq:[],checked:false};const pool=S.pools[q.id].filter(i=>!st.seq.includes(i));
- const chk=st.checked;
- const seq=st.seq.map((i,k)=>`<button class="chip ${chk?(i===k?'ok':'bad'):''}" data-un="${q.id}" data-i="${i}" ${chk?'disabled':''}><span class="n">${k+1}</span><span>${esc(q.steps[i])}</span>${chk&&i!==k?`<span class="fix">✗</span>`:''}</button>`).join('');
+ const st=ordState(q.id);const chk=st.checked;
+ const seq=st.seq.map((i,k)=>`<div class="chip ${chk?(i===k?'ok':'bad'):'dr'}" ${chk?'':`data-drag="${q.id}"`}><span class="n">${k+1}</span><span>${esc(q.steps[i])}</span>${chk?(i!==k?'<span class="fix">✗</span>':''):'<span class="grip" aria-hidden="true">⠿</span>'}</div>`).join('');
  const right=chk?st.seq.filter((i,k)=>i===k).length:0;
  return `<div class="q" data-q="${q.id}"><h3>${esc(q.title)}</h3><p class="hint">${esc(q.hint)}</p>
- ${chk?'':`<div class="lab">משפטים לבחירה</div><div class="pool">${pool.length?pool.map(i=>`<button class="chip" data-pick="${q.id}" data-i="${i}"><span>${esc(q.steps[i])}</span></button>`).join(''):'<div class="empty">כל המשפטים סודרו – לחצו "בדוק"</div>'}</div>`}
- <div class="lab">הסדר שלכם</div><div class="seq">${seq||'<div class="empty">עוד לא נבחר שלב</div>'}</div>
+ <div class="seq">${seq}</div>
  ${chk?`<div class="correct"><b>${right} מתוך ${q.steps.length} במקום הנכון.</b> הסדר הנכון:<ol>${q.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`:
- `<div class="row"><button class="btn" data-check="${q.id}" ${pool.length?'disabled':''}>בדוק</button><button class="btn sec2" data-reset="${q.id}" ${st.seq.length?'':'disabled'}>נקה</button></div>`}</div>`;
+ `<div class="row"><button class="btn" data-check="${q.id}">בדוק</button><button class="btn sec2" data-reset="${q.id}">ערבב מחדש</button></div>`}</div>`;
 }
 const score=q=>{const a=S.ans[q.id];if(q.type==='mc')return a===q.a?1:0;return a?.checked?a.seq.filter((i,k)=>i===k).length/q.steps.length:0};
 const answered=q=>q.type==='mc'?S.ans[q.id]!==undefined:!!S.ans[q.id]?.checked;
@@ -189,11 +192,33 @@ function upd(id){const q=all.find(x=>x.id===id);const el=document.querySelector(
 $('quiz').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.mc){S.ans[d.mc]=+d.i;upd(d.mc)}
- else if(d.pick){const st=S.ans[d.pick]||(S.ans[d.pick]={seq:[],checked:false});st.seq.push(+d.i);upd(d.pick)}
- else if(d.un){const st=S.ans[d.un];st.seq=st.seq.filter(i=>i!==+d.i);upd(d.un)}
- else if(d.check){S.ans[d.check].checked=true;upd(d.check)}
- else if(d.reset){delete S.ans[d.reset];upd(d.reset)}
+ else if(d.check){S.ans[d.check]=ordState(d.check);S.ans[d.check].checked=true;upd(d.check)}
+ else if(d.reset){delete S.ans[d.reset];S.pools[d.reset]=mkPool(S.pools[d.reset].length);upd(d.reset)}
 });
+
+/* גרירה – עובד עם אצבע ועם עכבר */
+let D=null,raf=0;
+$('quiz').addEventListener('pointerdown',e=>{
+ const c=e.target.closest('[data-drag]');if(!c||e.button>0)return;
+ e.preventDefault();
+ const items=[...c.parentElement.children],rects=items.map(x=>x.getBoundingClientRect());
+ const from=items.indexOf(c),gap=rects[1]?Math.abs(rects[1].top-rects[0].bottom):8;
+ D={c,id:c.dataset.drag,items,rects,from,to:from,y0:e.clientY,s0:scrollY,y:e.clientY,step:rects[from].height+gap};
+ c.setPointerCapture(e.pointerId);c.classList.add('drag');document.body.classList.add('dragging');
+ loop();
+});
+function move(){
+ if(!D)return;const{c,items,rects,from}=D;
+ const dy=D.y-D.y0+(scrollY-D.s0);c.style.transform=`translateY(${dy}px)`;
+ const mid=rects[from].top+rects[from].height/2+dy;
+ D.to=items.filter((x,i)=>i!==from&&rects[i].top+rects[i].height/2<mid).length;
+ items.forEach((x,i)=>{if(i===from)return;const s=(from<i&&i<=D.to)?-D.step:(D.to<=i&&i<from)?D.step:0;x.style.transform=s?`translateY(${s}px)`:''});
+}
+function loop(){if(!D)return;const m=70;if(D.y<m)scrollBy(0,-Math.ceil((m-D.y)/6));else if(D.y>innerHeight-m)scrollBy(0,Math.ceil((D.y-innerHeight+m)/6));move();raf=requestAnimationFrame(loop)}
+$('quiz').addEventListener('pointermove',e=>{if(D){D.y=e.clientY}});
+const end=()=>{if(!D)return;cancelAnimationFrame(raf);const{id,from,to}=D;D=null;document.body.classList.remove('dragging');
+ const st=S.ans[id]=ordState(id);const [m]=st.seq.splice(from,1);st.seq.splice(to,0,m);upd(id)};
+$('quiz').addEventListener('pointerup',end);$('quiz').addEventListener('pointercancel',end);
 $('name').addEventListener('input',e=>{S.name=e.target.value;save()});
 $('again').addEventListener('click',()=>{const n=S.name;S=fresh();S.name=n;render();save();scrollTo({top:0,behavior:'smooth'})});
 $('copy').addEventListener('click',async()=>{
