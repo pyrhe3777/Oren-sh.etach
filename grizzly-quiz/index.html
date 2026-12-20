@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שאלון קליעה ובטיחות – פלוגה ג׳</title>
+<meta name="claude:search" content="שאלון אינטראקטיבי בנושא קליעה ובטיחות לשבוע שטח של פלוגה ג׳: סידור שלבי טעינה ופריקה של נשק לפי הסדר ושאלות אמריקאיות על בטיחות במטווח ופרט חוליה. עיצוב בגווני זית וחאקי עם לוגו הפלוגה, ציון בסוף ואפשרות להעתיק תוצאה. דומה לבוחן תרגול או כרטיס הכשרה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ece5d2,#1b1d14);--card:light-dark(#f8f4ea,#262a1c);--ink:light-dark(#22261a,#ece6d3);--mute:light-dark(#5d624c,#aba68f);--olive:#3b4228;--khaki:light-dark(#c9bb8e,#59573f);--acc:#e3872c;--ok:light-dark(#2e7d32,#7fc784);--bad:light-dark(#c62828,#ff8a80);--line:light-dark(#d6ccb0,#3a3e2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Secular One",Heebo,sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#2f3420;color:#f1ead6;padding:28px 0 32px}
+.hero{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;align-items:center}
+.hero img{width:100%;border-radius:18px;display:block;box-shadow:0 8px 30px #0006}
+.hero h1{font-size:clamp(30px,6vw,46px)}
+.hero p{margin:10px 0 0;color:#d8cfae}
+.tag{display:inline-block;background:var(--acc);color:#1d1a10;font-weight:700;border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:10px}
+.who{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.who input{flex:1 1 200px;font-size:16px;padding:10px 12px;border-radius:10px;border:0;background:#f1ead6;color:#22261a;min-height:44px}
+@media(max-width:520px){.hero{grid-template-columns:110px minmax(0,1fr);gap:14px}}
+</style>
+<header>
+ <div class="wrap hero">
+  <img src="logo.jpg" alt="לוגו פלוגה ג׳ – שבוע שטח">
+  <div>
+   <span class="tag">גריזלי · פלוגה ג׳</span>
+   <h1>שאלון קליעה ובטיחות</h1>
+   <p>שבוע שטח – טעינה, פריקה, בטיחות במטווח ופרט חוליה.</p>
+   <div class="who"><input id="name" placeholder="שם מלא + מספר צוות" aria-label="שם"></div>
+  </div>
+ </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--olive);color:#f1ead6}
+.prog{display:flex;align-items:center;gap:12px;padding:10px 0}
+.bar{flex:1;height:10px;background:#ffffff26;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.prog b{font-size:15px;white-space:nowrap}
+</style>
+<nav><div class="wrap prog"><div class="bar"><i id="pbar"></i></div><b id="ptxt">0 / 0</b></div></nav>
+
+<style>
+main{padding:22px 0 40px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.q h3{font-size:22px;margin-bottom:4px}
+.q .hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+.sec{font-size:28px;margin:26px 0 12px;color:var(--ink)}
+.sec:first-child{margin-top:0}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:start;background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:11px 12px;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--khaki)}
+.opt .l{flex:none;width:26px;height:26px;border-radius:50%;background:var(--khaki);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.opt:disabled{cursor:default}
+.ex{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--khaki) 35%,transparent);font-size:15px}
+.ex b.ok{color:var(--ok)}.ex b.bad{color:var(--bad)}
+.pool,.seq{display:grid;gap:8px}
+.pool{margin-bottom:12px}
+.lab{font-weight:700;font-size:14px;color:var(--mute);margin:8px 0 6px}
+.chip{display:flex;gap:10px;align-items:center;text-align:start;width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:2px dashed var(--khaki);background:transparent;color:var(--ink)}
+.chip:hover:not(:disabled){border-style:solid}
+.seq .chip{border-style:solid;background:color-mix(in srgb,var(--khaki) 28%,transparent)}
+.chip .n{flex:none;width:28px;height:28px;border-radius:8px;background:var(--olive);color:#f1ead6;display:grid;place-items:center;font-weight:700;font-size:14px}
+.chip.ok{border-color:var(--ok)}.chip.ok .n{background:var(--ok)}
+.chip.bad{border-color:var(--bad)}.chip.bad .n{background:var(--bad)}
+.chip .fix{margin-inline-start:auto;font-size:13px;color:var(--mute)}
+.empty{color:var(--mute);font-size:14px;border:2px dashed var(--line);border-radius:12px;padding:12px;text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{min-height:44px;padding:9px 18px;border-radius:11px;border:0;background:var(--olive);color:#f1ead6;font-weight:700}
+.btn.sec2{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.correct{margin:12px 0 0;padding:10px 12px 10px 12px;border-radius:10px;background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.correct ol{margin:6px 0 0;padding-inline-start:22px}
+</style>
+<main class="wrap" id="quiz"></main>
+
+<style>
+#res{background:#2f3420;color:#f1ead6;padding:30px 0 44px;display:none}
+#res h2{font-size:clamp(30px,6vw,44px)}
+.big{font-family:"Secular One",sans-serif;font-size:clamp(60px,16vw,110px);line-height:1;color:var(--acc);margin:12px 0}
+.rows{display:grid;gap:10px;margin:16px 0}
+.r{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.r .t{height:12px;background:#ffffff22;border-radius:8px;overflow:hidden}
+.r .t i{display:block;height:100%;background:var(--acc)}
+#res .btn{background:var(--acc);color:#1d1a10}
+#res .btn.sec2{background:transparent;color:#f1ead6;border-color:#ffffff55}
+#msg{font-size:14px;color:#d8cfae;margin-top:8px;min-height:1.4em}
+</style>
+<section id="res"><div class="wrap">
+ <h2 id="rtitle">סיימת!</h2>
+ <div class="big" id="rscore">0%</div>
+ <div class="rows" id="rrows"></div>
+ <div class="row"><button class="btn" id="copy">העתק תוצאה לשליחה למפקד</button><button class="btn sec2" id="again">התחל מחדש</button></div>
+ <div id="msg" aria-live="polite"></div>
+</div></section>
+
+<script>
+{
+/* ======= תוכן השאלון – לעריכה כאן ======= */
+const DATA = [
+ {section:'טעינת נשק', items:[
+  {type:'order', id:'load', title:'סדר את שלבי הטעינה', hint:'לחצו על המשפטים לפי הסדר הנכון. לחיצה על שלב שבחרתם מחזירה אותו.',
+   steps:['להתיישר על פי השמאל','נשק תלה צוואר','5 אצבעות על ידית האחיזה','ודא נצירה x2','נשק מקביל לקרקע','מחסנית בהטייה הכנס','נשק טען','למצב עמידה/שכיבה/כריעה עבור, קנה מול מטרה','מי שעל – רשאי להעביר לבודדות ולירות 5 כדורים']},
+  {type:'mc', id:'m1', q:'כמה פעמים מוודאים נצירה במהלך הטעינה?', o:['פעם אחת','פעמיים (x2)','שלוש פעמים','רק אחרי הכנסת המחסנית'], a:1, ex:'בנוהל הטעינה: "ודא נצירה x2" – לפני שמכניסים מחסנית.'},
+  {type:'mc', id:'m2', q:'מה מצב הנשק בזמן הכנסת המחסנית?', o:['קנה למעלה','נשק מקביל לקרקע, קנה לכיוון המטרות','נשק על הקרקע','קנה לכיוון הצוות'], a:1, ex:'לפני "מחסנית בהטייה הכנס" – "נשק מקביל לקרקע", הקנה תמיד לכיוון בטוח.'},
+  {type:'mc', id:'m3', q:'מתי מותר להעביר לבודדות ולירות?', o:['מיד אחרי "נשק טען"','רק מי שעל המטרה, אחרי שעבר למצב הירי עם קנה מול מטרה','כשכל הקו מוכן, גם בלי מטרה','כשהחונך מסתובב'], a:1, ex:'השלב האחרון: "מי שעל – רשאי להעביר לבודדות ולירות 5 כדורים".'}
+ ]},
+ {section:'פריקת נשק', items:[
+  {type:'order', id:'unload', title:'סדר את שלבי הפריקה', hint:'לחצו על המשפטים לפי הסדר הנכון.',
+   steps:['נשק תלה צוואר','נשק מקביל לקרקע, קנה לכיוון המטרות','ודא נצירה','הוצא מחסנית','דרוך 3 פעמים','נעל מנגנון אחורה ובדוק בית בליעה – ריק','שחרר מנגנון','לחיצת הדק לכיוון בטוח','נצור']},
+  {type:'mc', id:'m4', q:'מה עושים מיד אחרי הוצאת המחסנית?', o:['שמים את הנשק בצד','דורכים כדי להוציא כדור שנשאר בבית הבליעה','לוחצים על ההדק','מכניסים מחסנית ריקה'], a:1, ex:'הוצאת המחסנית לא מוציאה כדור שכבר בבית הבליעה – לכן דורכים ובודקים.'},
+  {type:'mc', id:'m5', q:'מי מאשר שהנשק ריק בסיום המטווח?', o:['כל לוחם לעצמו','בן הזוג לחוליה','בדיקת נשקים של המפקד/מנהל המטווח','אין צורך בבדיקה'], a:2, ex:'לא עוזבים את המטווח לפני בדיקת נשקים מסודרת של המפקד.'}
+ ]},
+ {section:'בטיחות במטווח', items:[
+  {type:'mc', id:'m6', q:'נשמעת הפקודה "חדל!" – מה עושים?', o:['מסיימים את הכדורים שנשארו','מפסיקים ירי מיד, נוצרים, קנה לכיוון המטרות ומחכים להוראות','קמים ומסתובבים למפקד','פורקים את הנשק לבד'], a:1, ex:'"חדל" – הפסקת אש מיידית. לא מסתובבים עם הנשק ולא זזים בלי הוראה.'},
+  {type:'mc', id:'m7', q:'מתי האצבע נמצאת על ההדק?', o:['כל הזמן בעמדה','רק כשהקנה מכוון למטרה והוחלט לירות','בזמן הטעינה','בזמן ההליכה לעמדה'], a:1, ex:'בכל זמן אחר האצבע מחוץ לשמורת ההדק.'},
+  {type:'mc', id:'m8', q:'מי רשאי לתת את הפקודה לפתוח באש במטווח?', o:['כל לוחם שמוכן','מנהל המטווח / המפקד האחראי','הלוחם הימני בקו','אין צורך בפקודה'], a:1, ex:'במטווח יש גורם אחד שמנהל את האש – מנהל המטווח.'},
+  {type:'mc', id:'m9', q:'קרה מעצור בזמן ירי. מה נכון?', o:['מסתובבים לחונך עם הנשק','הקנה נשאר מול המטרה ומטפלים במעצור לפי הנוהל','מניחים את הנשק וקמים','מוציאים את המחסנית ומשאירים כך'], a:1, ex:'בכל טיפול במעצור – הקנה נשאר לכיוון המטרות. אם לא מצליחים – מודיעים למפקד בלי להסתובב.'},
+  {type:'mc', id:'m10', q:'לוחם רואה סכנה בקו (מישהו לפני הקו). מה עליו לעשות?', o:['להמשיך לירות ולדווח אחר כך','לצעוק "חדל!" – כל אחד רשאי לעצור ירי כשיש סכנה','לחכות שהמפקד יראה','לשנות מטרה'], a:1, ex:'כל לוחם שרואה סכנה צועק "חדל" – בטיחות קודמת לכל.'}
+ ]},
+ {section:'פרט חוליה', items:[
+  {type:'mc', id:'m11', q:'מה העיקרון של "אש ותנועה" בחוליה?', o:['שניים יורים ונעים יחד','אחד מחפה באש בזמן שהשני נע','כולם נעים ואחר כך יורים','רק המפקד יורה'], a:1, ex:'תמיד יש מישהו שמחפה באש על מי שנע.'},
+  {type:'mc', id:'m12', q:'מה אסור בשום מצב בתרגיל חוליה באש חיה?', o:['לדווח לבן הזוג','לעבור מול הקנה של בן הזוג / לחצות את קו האש שלו','לנוע בדילוגים','לתפוס מחסה'], a:1, ex:'הקפדה על גזרות וקווי אש – אף פעם לא נכנסים לקו האש של לוחם אחר.'},
+  {type:'mc', id:'m13', q:'לפני שמתחילים לנוע בדילוג, מה עושים?', o:['קמים מיד בלי לומר דבר','מודיעים לבן הזוג ומוודאים שהוא מחפה','מחכים שהמחסנית תיגמר','נוצרים ומניחים את הנשק'], a:1, ex:'תקשורת בחוליה: "זז!" – "זוז!" – ורק אז נעים.'},
+  {type:'mc', id:'m14', q:'במהלך תנועה בדילוג – באיזה מצב הנשק?', o:['נצור, אצבע מחוץ להדק','בבודדות עם אצבע על ההדק','פרוק','לא משנה'], a:0, ex:'בתנועה הנשק נצור והאצבע בחוץ. מעבירים לבודדות רק בעמדה מול מטרה.'}
+ ]}
+];
+/* ========================================= */
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const all=DATA.flatMap(s=>s.items);
+const shuffle=a=>{const b=a.map((_,i)=>i);for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const mkPool=n=>{let p;do p=shuffle(Array(n).fill(0));while(n>1&&p.every((v,i)=>v===i));return p};
+let S;
+const fresh=()=>({name:'',ans:{},pools:Object.fromEntries(all.filter(q=>q.type==='order').map(q=>[q.id,mkPool(q.steps.length)])),done:false});
+
+function render(){
+ $('quiz').innerHTML=DATA.map(s=>`<h2 class="sec">${esc(s.section)}</h2>`+s.items.map(q=>q.type==='mc'?mc(q):ord(q)).join('')).join('');
+ $('name').value=S.name;
+ progress();
+}
+function mc(q){
+ const a=S.ans[q.id];const done=a!==undefined;
+ return `<div class="q" data-q="${q.id}"><h3>${esc(q.q)}</h3><p class="hint">בחרו תשובה אחת</p><div class="opts">${q.o.map((o,i)=>`<button class="opt ${done?(i===q.a?'ok':i===a?'bad':''):''}" data-mc="${q.id}" data-i="${i}" ${done?'disabled':''}><span class="l">${'אבגד'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>${done?`<p class="ex"><b class="${a===q.a?'ok':'bad'}">${a===q.a?'נכון!':'לא נכון.'}</b> ${esc(q.ex)}</p>`:''}</div>`;
+}
+function ord(q){
+ const st=S.ans[q.id]||{seq:[],checked:false};const pool=S.pools[q.id].filter(i=>!st.seq.includes(i));
+ const chk=st.checked;
+ const seq=st.seq.map((i,k)=>`<button class="chip ${chk?(i===k?'ok':'bad'):''}" data-un="${q.id}" data-i="${i}" ${chk?'disabled':''}><span class="n">${k+1}</span><span>${esc(q.steps[i])}</span>${chk&&i!==k?`<span class="fix">✗</span>`:''}</button>`).join('');
+ const right=chk?st.seq.filter((i,k)=>i===k).length:0;
+ return `<div class="q" data-q="${q.id}"><h3>${esc(q.title)}</h3><p class="hint">${esc(q.hint)}</p>
+ ${chk?'':`<div class="lab">משפטים לבחירה</div><div class="pool">${pool.length?pool.map(i=>`<button class="chip" data-pick="${q.id}" data-i="${i}"><span>${esc(q.steps[i])}</span></button>`).join(''):'<div class="empty">כל המשפטים סודרו – לחצו "בדוק"</div>'}</div>`}
+ <div class="lab">הסדר שלכם</div><div class="seq">${seq||'<div class="empty">עוד לא נבחר שלב</div>'}</div>
+ ${chk?`<div class="correct"><b>${right} מתוך ${q.steps.length} במקום הנכון.</b> הסדר הנכון:<ol>${q.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`:
+ `<div class="row"><button class="btn" data-check="${q.id}" ${pool.length?'disabled':''}>בדוק</button><button class="btn sec2" data-reset="${q.id}" ${st.seq.length?'':'disabled'}>נקה</button></div>`}</div>`;
+}
+const score=q=>{const a=S.ans[q.id];if(q.type==='mc')return a===q.a?1:0;return a?.checked?a.seq.filter((i,k)=>i===k).length/q.steps.length:0};
+const answered=q=>q.type==='mc'?S.ans[q.id]!==undefined:!!S.ans[q.id]?.checked;
+function progress(){
+ const n=all.filter(answered).length;$('ptxt').textContent=`${n} / ${all.length}`;$('pbar').style.width=(n/all.length*100)+'%';
+ if(n===all.length)results();else $('res').style.display='none';
+}
+function results(){
+ const tot=all.reduce((s,q)=>s+score(q),0);const pct=Math.round(tot/all.length*100);
+ $('res').style.display='block';
+ $('rtitle').textContent=(S.name?S.name+', ':'')+(pct>=90?'מצוין!':pct>=70?'כל הכבוד, יש מה לחדד':'צריך לחזור על החומר');
+ $('rscore').textContent=pct+'%';
+ $('rrows').innerHTML=DATA.map(s=>{const p=Math.round(s.items.reduce((a,q)=>a+score(q),0)/s.items.length*100);return `<div class="r"><span>${esc(s.section)}</span><span class="t"><i style="width:${p}%"></i></span><b>${p}%</b></div>`}).join('');
+ if(!S.done){S.done=true;save();setTimeout(()=>$('res').scrollIntoView({behavior:'smooth'}),400)}
+}
+function save(){window.claude?.hot?.snapshot?.(()=>S)}
+function upd(id){const q=all.find(x=>x.id===id);const el=document.querySelector(`[data-q="${id}"]`);el.outerHTML=q.type==='mc'?mc(q):ord(q);save();progress()}
+
+$('quiz').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.mc){S.ans[d.mc]=+d.i;upd(d.mc)}
+ else if(d.pick){const st=S.ans[d.pick]||(S.ans[d.pick]={seq:[],checked:false});st.seq.push(+d.i);upd(d.pick)}
+ else if(d.un){const st=S.ans[d.un];st.seq=st.seq.filter(i=>i!==+d.i);upd(d.un)}
+ else if(d.check){S.ans[d.check].checked=true;upd(d.check)}
+ else if(d.reset){delete S.ans[d.reset];upd(d.reset)}
+});
+$('name').addEventListener('input',e=>{S.name=e.target.value;save()});
+$('again').addEventListener('click',()=>{const n=S.name;S=fresh();S.name=n;render();save();scrollTo({top:0,behavior:'smooth'})});
+$('copy').addEventListener('click',async()=>{
+ const tot=Math.round(all.reduce((s,q)=>s+score(q),0)/all.length*100);
+ const lines=[`שאלון קליעה ובטיחות – פלוגה ג׳`,`שם: ${S.name||'לא צוין'}`,`ציון כולל: ${tot}%`,...DATA.map(s=>`${s.section}: ${Math.round(s.items.reduce((a,q)=>a+score(q),0)/s.items.length*100)}%`)];
+ try{await navigator.clipboard.writeText(lines.join('\n'));$('msg').textContent='הועתק – אפשר להדביק בוואטסאפ למפקד.'}catch(_){$('msg').textContent=lines.join(' | ')}
+});
+const start=d=>{S=d&&d.pools?d:fresh();render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
