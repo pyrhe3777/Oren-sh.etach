@@ -125,7 +125,7 @@ const DATA = [
  ]},
  {section:'פריקת נשק', items:[
   {type:'order', id:'unload', title:'סדר את שלבי הפריקה', hint:'גררו את הקוביות לסדר הנכון, ואז לחצו "בדוק".',
-   steps:['להתיישר על פי השמאל','נשק תלה צוואר','נשק מקביל לקרקע, קנה לכיוון המטרות','ודא נצירה','מחסנית בהטייה הוצא','פרוק לבדיקה 3.5 פעמים','נעל מנגנון אחורה ובדוק בית בליעה – ריק','שחרר מנגנון','נצור']},
+   steps:['להתיישר על פי השמאל','נשק תלה צוואר','נשק מקביל לקרקע, קנה לכיוון המטרות','ודא נצירה','מחסנית בהטייה הוצא','פרוק לבדיקה 3.5 פעמים','הכנסת מק פורק לנשק','השלם','ודא נצירה?','יש מישהו שאין לו מק-פורק בנשק?','רשאים להוריד נשקים']},
   {type:'mc', id:'m4', q:'מה עושים מיד אחרי הוצאת המחסנית?', o:['שמים את הנשק בצד','פורקים לבדיקה 3.5 פעמים כדי לוודא שבית הבליעה ריק','לוחצים על ההדק','מכניסים מחסנית ריקה'], a:1, ex:'הוצאת המחסנית לא מוציאה כדור שכבר בבית הבליעה – לכן פורקים לבדיקה 3.5 פעמים ומוודאים שבית הבליעה ריק.'},
   {type:'mc', id:'m5', q:'מי מאשר שהנשק ריק בסיום המטווח?', o:['כל לוחם לעצמו','בן הזוג לחוליה','בדיקת נשקים של המפקד/מנהל המטווח','אין צורך בבדיקה'], a:2, ex:'לא עוזבים את המטווח לפני בדיקת נשקים מסודרת של המפקד.'}
  ]},
@@ -165,17 +165,18 @@ function mc(q){
  const a=S.ans[q.id];const done=a!==undefined;
  return `<div class="q" data-q="${q.id}"><h3>${esc(q.q)}</h3><p class="hint">בחרו תשובה אחת</p><div class="opts">${q.o.map((o,i)=>`<button class="opt ${done?(i===q.a?'ok':i===a?'bad':''):''}" data-mc="${q.id}" data-i="${i}" ${done?'disabled':''}><span class="l">${'אבגד'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>${done?`<p class="ex"><b class="${a===q.a?'ok':'bad'}">${a===q.a?'נכון!':'לא נכון.'}</b> ${esc(q.ex)}</p>`:''}</div>`;
 }
+const same=(q,i,k)=>q.steps[i].replace(/[?\s]/g,'')===q.steps[k].replace(/[?\s]/g,'');
 const ordState=id=>S.ans[id]||{seq:S.pools[id].slice(),checked:false};
 function ord(q){
  const st=ordState(q.id);const chk=st.checked;
- const seq=st.seq.map((i,k)=>`<div class="chip ${chk?(i===k?'ok':'bad'):'dr'}" ${chk?'':`data-drag="${q.id}"`}><span class="n">${k+1}</span><span>${esc(q.steps[i])}</span>${chk?(i!==k?'<span class="fix">✗</span>':''):'<span class="grip" aria-hidden="true">⠿</span>'}</div>`).join('');
- const right=chk?st.seq.filter((i,k)=>i===k).length:0;
+ const seq=st.seq.map((i,k)=>`<div class="chip ${chk?(same(q,i,k)?'ok':'bad'):'dr'}" ${chk?'':`data-drag="${q.id}"`}><span class="n">${k+1}</span><span>${esc(q.steps[i])}</span>${chk?(!same(q,i,k)?'<span class="fix">✗</span>':''):'<span class="grip" aria-hidden="true">⠿</span>'}</div>`).join('');
+ const right=chk?st.seq.filter((i,k)=>same(q,i,k)).length:0;
  return `<div class="q" data-q="${q.id}"><h3>${esc(q.title)}</h3><p class="hint">${esc(q.hint)}</p>
  <div class="seq">${seq}</div>
  ${chk?`<div class="correct"><b>${right} מתוך ${q.steps.length} במקום הנכון.</b> הסדר הנכון:<ol>${q.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`:
  `<div class="row"><button class="btn" data-check="${q.id}">בדוק</button><button class="btn sec2" data-reset="${q.id}">ערבב מחדש</button></div>`}</div>`;
 }
-const score=q=>{const a=S.ans[q.id];if(q.type==='mc')return a===q.a?1:0;return a?.checked?a.seq.filter((i,k)=>i===k).length/q.steps.length:0};
+const score=q=>{const a=S.ans[q.id];if(q.type==='mc')return a===q.a?1:0;return a?.checked?a.seq.filter((i,k)=>same(q,i,k)).length/q.steps.length:0};
 const answered=q=>q.type==='mc'?S.ans[q.id]!==undefined:!!S.ans[q.id]?.checked;
 function progress(){
  const n=all.filter(answered).length;$('ptxt').textContent=`${n} / ${all.length}`;$('pbar').style.width=(n/all.length*100)+'%';
